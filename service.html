@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service - Careza Parents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style_css/service.css">
+</head>
+<body>
+
+    <div class="icn-header-bg">
+        <header class="icn-header">
+          
+    <div class="container icn-nav-container">
+        <div class="icn-logo">
+            <a href="index.html" class="logo-badge">
+                <img src="images/logo.jpeg" alt="Careza Parents Logo" onerror="this.style.display='none'; this.parentNode.innerText='CAREZA'; this.parentNode.style.color='white'; this.parentNode.style.fontSize='1.5rem'; this.parentNode.style.fontWeight='bold';">
+            </a>
+        </div>
+        <nav class="icn-nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+             <div class="dropdown">
+                        <a href="service.html">Service <i class="fa-solid fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="activateFromDropdown('clinical')">Clinical Assistance</a>
+                            <a href="#" onclick="activateFromDropdown('personal')">Personal Care</a>
+                            <a href="#" onclick="activateFromDropdown('postop')">Post-Operative</a>
+                            <a href="#" onclick="activateFromDropdown('attendant')">Attendant Services</a>
+                            <a href="#" onclick="activateFromDropdown('elder')">Elder Care</a>
+                            <a href="#" onclick="activateFromDropdown('child')">Child Care</a>
+                        </div>
+                    </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="mobile-menu-icon" style="color:white; display:none;">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+
+        <!-- <div class="container icn-nav-container">
+            <div class="icn-logo">
+                <a href="index.html" class="logo-badge">
+                   <img src="images/logo.jpeg" alt="Careza Parents Logo" onerror="this.style.display='none'; this.parentNode.innerText='CAREZA'; this.parentNode.style.color='white'; this.parentNode.style.fontSize='1.5rem'; this.parentNode.style.fontWeight='bold';">
+                </a>
+            </div>
+            <nav class="icn-nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                 <div class="dropdown">
+                        <a href="service.html">Service <i class="fa-solid fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="activateFromDropdown('clinical')">Clinical Assistance</a>
+                            <a href="#" onclick="activateFromDropdown('personal')">Personal Care</a>
+                            <a href="#" onclick="activateFromDropdown('postop')">Post-Operative</a>
+                            <a href="#" onclick="activateFromDropdown('attendant')">Attendant Services</a>
+                            <a href="#" onclick="activateFromDropdown('elder')">Elder Care</a>
+                            <a href="#" onclick="activateFromDropdown('child')">Child Care</a>
+                        </div>
+                    </div>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="mobile-menu-icon" style="color:white; display:none;">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div> -->
+    <!-- </header>
+    </div> -->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Professional Nursing Care<br>At Your Doorstep</h1>
+            <p>Compassionate care for your loved ones, delivered by certified experts.</p>
+            <a href="#main-content" class="cta-btn">View Services</a>
+        </div>
+    </section>
+
+    <div class="container" id="main-content">
+        <div class="layout-grid">
+            
+            <aside class="sidebar">
+                <h3>Our Services</h3>
+                <button id="btn-clinical" class="sidebar-btn active" onclick="filterCategory('clinical', this)"><i class="fas fa-user-nurse"></i> Clinical Assistance</button>
+                <button id="btn-personal" class="sidebar-btn" onclick="filterCategory('personal', this)"><i class="fas fa-hands-wash"></i> Personal Care</button>
+                <button id="btn-postop" class="sidebar-btn" onclick="filterCategory('postop', this)"><i class="fas fa-procedures"></i> Post-Operative</button>
+                <button id="btn-attendant" class="sidebar-btn" onclick="filterCategory('attendant', this)"><i class="fas fa-user-friends"></i> Attendant Services</button>
+                <button id="btn-elder" class="sidebar-btn" onclick="filterCategory('elder', this)"><i class="fas fa-blind"></i> Elder Care</button>
+                <button id="btn-child" class="sidebar-btn" onclick="filterCategory('child', this)"><i class="fas fa-baby"></i> Child Care</button>
+            </aside>
+
+            <main>
+                
+                <section id="clinical" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Clinical Assistance</h2>
+                        <p class="section-desc">Clinical Assistance refers to medical support provided by trained healthcare professionals such as nurses and clinical assistants. This service includes monitoring vital signs like blood pressure, temperature, oxygen level, and blood sugar, as well as administering medicines, injections, and IV fluids as prescribed by doctors. Clinical assistants also perform wound dressing, catheter care, and basic medical procedures while closely observing the patient’s condition. They act as a link between doctors and patients, ensuring proper treatment and timely reporting of any health changes. Clinical assistance is commonly provided in hospitals, clinics, and home healthcare settings.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('injection')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600"></div>
+                            <div class="card-body"><h3>Injections & IV</h3><p>Safe administration of IV fluids, IM/IV injections and cannulation.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('icu')">
+                            <div class="card-img-wrapper"><img src="images/ICU Setup at Home.jpg"></div>
+                            <div class="card-body"><h3>ICU Setup at Home</h3><p>Critical care with ventilator, monitor and oxygen support setup.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('catheter')">
+                            <div class="card-img-wrapper"><img src="images/Catheterization & Tube Care.jpg"></div>
+                            <div class="card-body"><h3>Catheterization</h3><p>Sterile insertion, removal, and care of urinary catheters & Ryle's tube.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="personal" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Personal Care</h2>
+                        <p class="section-desc">Personal Care focuses on helping individuals with their daily living activities when they are unable to manage independently due to age, illness, or disability. This includes assistance with bathing, dressing, grooming, toileting, feeding, and mobility support such as walking or transferring from bed to chair. Personal care providers ensure the comfort, hygiene, and dignity of the patient while supporting their independence as much as possible. This service is especially important for elderly people, disabled individuals, and patients recovering from illness or injury, mainly provided at home or care centers.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('hygiene')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=600"></div>
+                            <div class="card-body"><h3>Bathing & Grooming</h3><p>Sponge baths, nail care and hair grooming for bedridden patients.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('mobility')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=600"></div>
+                            <div class="card-body"><h3>Mobility Assistance</h3><p>Helping patients move from bed to chair, walking support and fall prevention.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="postop" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Post-Operative Care</h2>
+                        <p class="section-desc">Post-Operative Care is the specialized care given to patients after a surgical procedure to ensure safe and smooth recovery. It involves regular monitoring of vital signs, pain management, wound and stitch care, and administration of prescribed medications. Caregivers also observe for any signs of infection or complications and assist patients with mobility and physiotherapy exercises. Proper post-operative care helps reduce recovery time, prevent complications, and improve overall patient outcomes. This care can be provided in hospitals or at home under medical supervision.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('wound')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=600"></div>
+                            <div class="card-body"><h3>Wound Dressing</h3><p>Aseptic dressing for surgical wounds to prevent infection.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('rehab')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600"></div>
+                            <div class="card-body"><h3>Rehabilitation Support</h3><p>Assistance with prescribed exercises after knee/hip replacement.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="attendant" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Attendant Services</h2>
+                        <p class="section-desc">Attendant Services provide non-medical support to patients who require assistance with everyday tasks. Attendants help patients with feeding, personal hygiene, movement within hospitals or homes, and maintaining cleanliness. They also offer emotional support and companionship, which is especially helpful for patients who are bedridden or living alone. While attendants are not medically trained like nurses, they play a crucial role in ensuring patient comfort and safety. These services are commonly used in hospitals, nursing homes, and home care environments.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('home_attendant')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600"></div>
+                            <div class="card-body"><h3>24x7 Live-in Attendant</h3><p>Full-time support for elderly or sick patients needing constant supervision.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('hospital_attendant')">
+                            <div class="card-img-wrapper"><img src="https://plus.unsplash.com/premium_photo-1661766569022-1b7f918ac3f3?w=600"></div>
+                            <div class="card-body"><h3>Hospital Attendant</h3><p>Dedicated caretaker during hospital stays to handle patient needs.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="elder" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Elder Care</h2>
+                        <p class="section-desc">Elder Care is designed to support senior citizens in maintaining their health, independence and quality of life. It includes medical monitoring, personal care, medication reminders, mobility assistance, and help with daily activities. Elder care also focuses on emotional well-being by providing companionship and social interaction to reduce loneliness and stress. Depending on the needs of the individual, elder care services can be provided at home, in assisted living facilities, or in specialized care centers. This service ensures safety, comfort, and dignity for elderly individuals.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('dementia')">
+                            <div class="card-img-wrapper"><img src="images/Dementia & Alzheimer's Care.jpg"></div>
+                            <div class="card-body"><h3>Dementia & Alzheimer's</h3><p>Patient and skilled care for seniors with memory loss issues.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('companion')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=600"></div>
+                            <div class="card-body"><h3>Senior Companionship</h3><p>Emotional support, medication reminders and accompanying for walks.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="child" class="product-category">
+                    <div class="section-header">
+                        <h2 class="section-title">Child Care</h2>
+                        <p class="section-desc">Child Care services focus on the safety, health, and overall development of children. These services include feeding, bathing, supervision, and maintaining hygiene, along with monitoring the child’s health and daily routines. Child care providers also support emotional, social, and early learning development through interaction and play. This service is especially helpful for working parents, during parental absence, or when a child is unwell. Child care can be provided at home, daycare centers, or healthcare facilities.</p>
+                    </div>
+                    <div class="card-grid">
+                        <div class="service-card" onclick="openModal('newborn')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"></div>
+                            <div class="card-body"><h3>Newborn Care</h3><p>Specialized care for preemies, feeding, burping and sleep training.</p><button class="view-btn">Details</button></div>
+                        </div>
+                        <div class="service-card" onclick="openModal('babysit')">
+                            <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1502781252888-9143ba7f074e?w=600"></div>
+                            <div class="card-body"><h3>Babysitting</h3><p>Engaging and safe supervision for toddlers and young children.</p><button class="view-btn">Details</button></div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-image-side">
+                <img id="modal-img" src="" alt="Service Image">
+            </div>
+            <div class="modal-info-side">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title" class="modal-title">Service Name</h2>
+                <p id="modal-desc" class="modal-desc">Description</p>
+                
+                <h4 style="color:var(--text-dark); margin-bottom:15px;">What's Included:</h4>
+                <ul id="modal-specs" class="feature-list"></ul>
+                
+                <a href="tel:+917972756800" class="book-now-btn" style="text-decoration:none; display:block; text-align:center;">
+                    <i class="fas fa-phone-alt"></i> Book Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="new-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="brand-image-wrapper">
+                    <a href="index.html" class="logo-badge footer-logo-adjust">
+                        <img src="images/logo.jpeg" alt="Careza Parents Logo" onerror="this.style.display='none'; this.parentNode.innerText='CAREZA'; this.parentNode.style.color='white'; this.parentNode.style.fontSize='1.5rem';">
+                    </a>
+                    
+                    <p style="margin-top: 25px; color: black; line-height: 1.6;">
+                       India's first and only 360° technology-enabled personalized elder care platform. We are the family for your parents when you are away.
+                    </p>
+                    
+                    <div class="footer-contact-info">
+                        <div><i class="fa-solid fa-phone" style="color: var(--logo-green);"></i><span>+91 7972756802</span></div>
+                        <div><i class="fa-solid fa-envelope" style="color: var(--logo-green);"></i><span>vishalshegokar93@gmail.com</span></div>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Clinical Assistance</a></li>
+                        <li><a href="#">Personal Care</a></li>
+                        <li><a href="#">Post-Operative Care</a></li>
+                        <li><a href="#">Attendant Services</a></li>
+                        <li><a href="#">Elder Care</a></li>
+                        <li><a href="#">Child Care</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <div class="newsletter-box">
+                        <input type="email" placeholder="Your email address">
+                        <button><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Careza Parents. All Rights Reserved.</p>
+                <div style="display:flex; gap:20px;"><a href="#">DW Innovation Pvt Ltd.</a></div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script_js/service.js"></script>
+</body>
+</html>
