@@ -44,7 +44,7 @@
         /* --- Typography Helpers --- */
         h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 20px; color: #222; line-height: 1.3; }
         h2 { font-size: 2rem; font-weight: 600; margin-bottom: 15px; }
-        p { color: var(--text-light); margin-bottom: 20px; font-size: 1rem; }
+        p { color: var(--text-light); margin-bottom: 20px; font-size: 1rem; font-family: 'Okta Normal', Helvetica, Arial, Lucida, sans-serif; }
 
         .highlight-orange { color: var(--accent-orange); }
         .highlight-purple { color: var(--primary-purple); }
@@ -55,17 +55,17 @@
            ========================================= */
         
         /* 1. The Main Wrapper with the Diagonal Background */
-        .icn-hero-wrapper {
+        /* .icn-hero-wrapper {
             background-color: var(--hero-dark-blue);
             position: relative;
             overflow: hidden;
             min-height: 600px;
             color: white;
-            padding-bottom: 80px; /* Space for content */
-        }
+            padding-bottom: 80px; 
+        } */
 
         /* Create the light blue diagonal shape at the bottom right */
-        .icn-hero-wrapper::after {
+        /* .icn-hero-wrapper::after {
             content: '';
             position: absolute;
             bottom: 0;
@@ -73,13 +73,12 @@
             width: 60%;
             height: 60%;
             background: var(--hero-light-blue);
-            /* This clip-path creates the diagonal cut */
             clip-path: polygon(0% 100%, 100% 100%, 100% 0%);
             z-index: 0;
-        }
+        } */
 
         /* 2. The Header (Inside the Blue Area) */
-        .icn-header {
+        /* .icn-header {
             padding: 20px 0;
             position: relative;
             z-index: 10;
@@ -115,10 +114,10 @@
             font-size: 0.95rem;
         }
         
-        .icn-nav-links a:hover { opacity: 0.8; } 
+        .icn-nav-links a:hover { opacity: 0.8; }  */
 
         /* 3. The Hero Content */
-        .icn-hero-content {
+        /* .icn-hero-content {
             position: relative;
             z-index: 10;
             padding-top: 100px;
@@ -126,10 +125,10 @@
             margin: 0 auto;
             padding-left: 20px;
             padding-right: 20px;
-        }
+        } */
 
         /* Subtle circle behind text */
-        .bg-circle-deco {
+        /* .bg-circle-deco {
             position: absolute;
             top: 50px;
             left: 10%;
@@ -147,7 +146,399 @@
             line-height: 1.1;
             max-width: 700px;
             text-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
+        } */
+
+ 
+        
+     /* =========================================
+   NEW HERO SECTION STYLES (Wanderlust Vibe)
+   ========================================= */
+
+.hero-section {
+    position: relative;
+    /* Height calculation: 100vh minus the header height (approx 85px) */
+    height: calc(100vh - 85px); 
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: white; /* Force text white in this section */
+    /* IMPORTANT: Ensures a stacking context so image stays visible */
+    isolation: isolate;
+}
+
+/* Background Image with Parallax Hook */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%; /* Larger for parallax movement */
+    /* NURSING IMAGE URL - Change this to your local image if you have one */
+    background-image: url('images/new\ hero\ section.avif'); 
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* Gradient Overlay - Darker at bottom for text readability */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.4) 70%, rgba(10, 35, 66, 0.9) 100%);
+    z-index: -1;
+}
+
+/* Typography & Content */
+.hero-content {
+    z-index: 1;
+    padding: 0 20px;
+}
+
+.hero-section .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-section .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: white;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.hero-section .description {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+/* Elegant Button */
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.05); /* Slight glass effect */
+    backdrop-filter: blur(5px);
+}
+
+.cta-button:hover {
+    background-color: white;
+    color: #0a2342; /* Dark Blue Text */
+    border-color: white;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.scroll-indicator span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    color: white;
+}
+
+.scroll-indicator .line {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.6);
+    animation: bounce 2s infinite;
+}
+
+/* --- ANIMATIONS --- */
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1.2s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section .main-title { font-size: 3rem; }
+    .hero-section { height: calc(100vh - 70px); } /* Adjust for mobile header height */
+}
+
+
+
+
+
+
+
+
+             /* =========================================
+   NEW WHITE HERO SECTION (Based on Image)
+   ========================================= */
+
+:root {
+    /* Define colors from the screenshot */
+    --brand-purple: #9c27b0; /* Matching the "Your Elderly Parents" text */
+    --brand-orange: #f57c00; /* Matching the button/subtitle */
+    --text-dark: #333333;
+    --text-grey: #666666;
+}
+
+/* 1. Main Wrapper */
+.hero-white-wrapper {
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden; /* Keeps ripples contained */
+    min-height: 100vh; /* Full screen feel */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Header Adjustments for White Background */
+.icn-header {
+    background: transparent;
+    padding: 15px 0;
+    position: relative;
+    z-index: 50;
+}
+/* Change nav link colors to dark since bg is white */
+.icn-nav-links a {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+.icn-nav-links a:hover {
+    color: var(--brand-purple);
+}
+.mobile-menu-icon {
+    color: var(--text-dark) !important;
+}
+
+/* 3. Split Layout */
+.hero-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    flex-grow: 1; /* Fills remaining height */
+    padding: 60px 20px;
+}
+
+/* 4. Left Column: Text */
+.hero-text-col {
+    padding-left: 0px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+}
+.text-orange { color: var(--brand-orange); }
+.text-purple { color: var(--brand-purple); }
+
+.hero-text-col h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    color: #222;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-grey);
+    margin-bottom: 35px;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+/* Button Styling */
+.btn-orange-pill {
+    display: inline-block;
+    background-color: var(--brand-orange);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 10px 20px rgba(245, 124, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-orange-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(245, 124, 0, 0.4);
+    background-color: #ef6c00;
+}
+
+/* 5. Right Column: Image & Effects */
+.hero-image-col {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Image Frame - Circular with Purple Border Effect */
+.image-frame-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 10;
+    /* Create the thick purple stroke effect on bottom-right */
+    border: 8px solid transparent;
+    border-right-color: var(--brand-purple);
+    border-bottom-color: var(--brand-purple);
+    /* Rotate slightly so the purple part is exactly where we want it */
+    transform: rotate(-15deg); 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.main-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Counter-rotate image so people are upright */
+    transform: rotate(15deg) scale(1.1); 
+}
+
+/* Ripple Effect (Concentric Circles behind) */
+.ripple-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(245, 124, 0, 0.2); /* Light orange lines */
+}
+
+.c1 { width: 550px; height: 550px; }
+.c2 { width: 650px; height: 650px; opacity: 0.7; }
+.c3 { width: 750px; height: 750px; opacity: 0.4; }
+
+/* Quote Card */
+.hero-quote-card {
+    position: absolute;
+    bottom: 20px;
+    left: 0; /* Adjust position to overlap image */
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 20;
+    border-left: 4px solid var(--brand-orange);
+}
+
+.hero-quote-card p {
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.quote-author {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-orange);
+    display: block;
+    text-align: right;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 900px) {
+    .hero-split-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 20px;
+        gap: 60px;
+    }
+    
+    .hero-text-col { padding-right: 0; }
+    
+    .hero-desc { margin: 0 auto 30px; }
+    
+    .image-frame-wrapper {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .hero-quote-card {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -40px;
+        width: 90%;
+    }
+
+    .hero-text-col h1 { font-size: 2.5rem; }
+    
+    .c1, .c2, .c3 { display: none; } /* Hide ripples on mobile for cleaner look */
+}
+
+
+
+
 
          /* =========================================
            HEADER STYLES (From your request)
@@ -537,34 +928,137 @@
         /* .blob-mask-1 { border-radius: 50% 50% 50% 10%; } */
         .blob-mask-2 { border-radius: 50%; }
 
-        /* --- Map Stats Section --- */
-        .map-section {
-            background: #fff;
-            padding: 80px 0;
-            position: relative; 
-            z-index: 20; 
-            box-shadow: 0 -20px 40px rgba(0,0,0,0.1);
-        }
-        .map-container {
-            display: flex;
-            gap: 50px;
-            align-items: center;
-        }
-        .map-stats-list li {
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.1rem;
-            color: #444;
-        }
-        .map-stats-list li i {
-            color: var(--accent-teal);
-            font-size: 1.2rem;
-            background: #e0f2f1;
-            padding: 10px;
-            border-radius: 50%;
-        }
+        /* =========================================
+   NEW MAP SECTION STYLES (MATCHING SCREENSHOT)
+   ========================================= */
+
+.new-map-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.new-map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* --- Left Side Typography --- */
+.map-text-content h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+/* The specific Pink/Purple color from the image */
+.highlight-pink {
+    color: #9c27b0; 
+}
+
+.map-text-content p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+/* --- The Custom List with Green Checks --- */
+.custom-map-list {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.custom-map-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    color: #444;
+}
+
+/* The Light Green Circle Icon */
+.check-circle {
+    min-width: 32px;
+    height: 32px;
+    background-color: #e8f5e9; /* Very light green bg */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4caf50; /* Darker green check mark */
+    font-size: 0.9rem;
+}
+
+.custom-map-list li strong {
+    font-weight: 600;
+    color: var(--hero-dark-blue); /* Uses your theme blue for numbers */
+}
+
+/* --- Orange Pill Button --- */
+.map-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f59e0b; /* Bright Orange */
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.map-cta-btn:hover {
+    background-color: #d97706;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+    color: white;
+}
+
+/* --- Right Side Image --- */
+.map-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-image-wrapper img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    object-fit: contain;
+    /* Optional: Slight drop shadow if the map is transparent */
+    /* filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1)); */
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    .new-map-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 40px;
+    }
+    
+    .map-text-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .map-image-wrapper {
+        order: -1; /* Puts map on top on mobile if desired, remove to keep below */
+        margin-bottom: 20px;
+    }
+}
+
+
+
+
 
         /* --- Clients & Awards Section --- */
         .clients-section {
@@ -788,137 +1282,221 @@
             .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
         }
 
-        /* =========================================
-           NEW "WHY CHOOSE US" BEST UI CSS
-           ========================================= */
-        .modern-why-section {
-            padding: 100px 0;
-            background-color: #f4f8fb; /* Soft cool grey-blue */
-            position: relative;
-        }
+              /* =========================================
+   EXPANDING GALLERY (RICH CONTENT) STYLES
+   ========================================= */
 
-        .why-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
-        }
-        .why-header h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--hero-dark-blue);
-            margin-bottom: 15px;
-        }
-        .why-header p {
-            color: #666;
-            font-size: 1.1rem;
-        }
+.expanding-why-section {
+    padding: 100px 0;
+    background-color: white;
+    color: white;
+    overflow: hidden;
+}
 
-        .modern-why-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
+.expand-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
 
-        .modern-why-card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px 30px;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(0,0,0,0.03);
-            position: relative;
-            overflow: hidden;
-        }
+.expand-header h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
 
-        .modern-why-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: rgba(28, 61, 148, 0.1);
-        }
+.highlight-orange { color: #f57c00; }
 
-        /* Subtle top colored line on hover */
-        .modern-why-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, var(--hero-orange), var(--primary-purple));
-            opacity: 0;
-            transition: 0.4s;
-        }
-        .modern-why-card:hover::before { opacity: 1; }
+.expand-header p {
+    color: #aaa;
+    font-size: 1.1rem;
+}
 
-        .icon-circle {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 25px;
-            font-size: 1.8rem;
-            transition: 0.3s;
-        }
+/* --- The Grid Wrapper --- */
+.expanding-grid {
+    display: flex;
+    width: 100%;
+    height: 400px; /* Increased height to fit the new lists/buttons */
+    gap: 15px;
+}
 
-        /* Icon Color Variants */
-        .icon-blue { background: #e3f2fd; color: var(--hero-dark-blue); }
-        .icon-orange { background: #fff3e0; color: var(--hero-orange); }
-        .icon-teal { background: #e0f2f1; color: var(--accent-teal); }
+/* --- Individual Card --- */
+.expand-card {
+    position: relative;
+    height: 100%;
+    flex: 0.5; /* Narrow width when inactive */
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 
-        .modern-why-card:hover .icon-blue { background: var(--hero-dark-blue); color: white; }
-        .modern-why-card:hover .icon-orange { background: var(--hero-orange); color: white; }
-        .modern-why-card:hover .icon-teal { background: var(--accent-teal); color: white; }
+/* --- Background Image --- */
+.bg-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+    filter: grayscale(100%); /* Black & white when inactive */
+}
 
-        .modern-why-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 15px;
-        }
-        .modern-why-card p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 0;
-            line-height: 1.6;
-        }
+/* Dark Overlay */
+.dark-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.95));
+    transition: background 0.3s;
+}
 
-        .cta-box-modern {
-            background: linear-gradient(135deg, var(--hero-dark-blue), var(--primary-purple));
-            border-radius: 20px;
-            padding: 50px;
-            text-align: center;
-            color: white;
-            box-shadow: 0 20px 40px rgba(28, 61, 148, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .cta-box-modern h3 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-        .cta-box-modern p {
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-        }
-        
-        .btn-white-pulse {
-            background: white;
-            color: var(--hero-dark-blue);
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            display: inline-block;
-        }
-        .btn-white-pulse:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
+/* --- Active State Logic --- */
+.expand-card.active-card {
+    flex: 3; /* Active card expands wide */
+}
 
+.expand-card.active-card .bg-img {
+    transform: scale(1.1);
+    filter: grayscale(0%); /* Full color when active */
+}
+
+/* --- Content Styling --- */
+.card-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.icon-badge {
+    min-width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: auto; /* Aligns icon to top of text area */
+}
+
+/* Badge Colors (Apply when Active) */
+.expand-card.active-card .icon-badge { background: white; color: #222; border: none; }
+.expand-card.active-card .badge-orange { background: #f57c00; color: white; }
+.expand-card.active-card .badge-teal { background: #00897b; color: white; }
+.expand-card.active-card .badge-red { background: #d32f2f; color: white; }
+.expand-card.active-card .badge-purple { background: #7b1fa2; color: white; }
+
+.text-wrapper {
+    flex: 1;
+}
+
+.text-wrapper h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    white-space: nowrap; 
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    transition: font-size 0.3s ease;
+}
+
+.expand-card.active-card h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* --- Hidden Info Container (Description + List + Btn) --- */
+.hidden-info {
+    opacity: 0;
+    max-height: 0; /* Keeps it hidden without taking space */
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* Show content when active */
+.expand-card.active-card .hidden-info {
+    opacity: 1;
+    max-height: 500px; /* Expand height to fit content */
+    transform: translateY(0);
+}
+
+.description {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Bullet List Styling */
+.feature-bullets {
+    list-style: none;
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+.feature-bullets li {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-bullets li i {
+    color: #f57c00; /* Orange checkmarks */
+    font-size: 1.2rem;
+}
+
+/* Button Styling */
+.card-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: white;
+    color: #222;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.card-btn:hover {
+    background: #f57c00;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 900px) {
+    .expanding-grid {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .expand-card {
+        width: 100%;
+        min-height: 80px; /* Small strip when collapsed */
+        flex: none; /* Disable flex growing on mobile for better control */
+    }
+    
+    .expand-card.active-card {
+        min-height: 500px; /* Large area when active */
+    }
+    
+    .text-wrapper h3 { font-size: 1.2rem; }
+    .expand-card.active-card h3 { font-size: 1.6rem; }
+    
+    .card-content {
+        bottom: 20px; left: 20px; right: 20px;
+        align-items: flex-start;
+    }
+}
 
         /* --- NEW TEXT LOGO STYLES --- */
 .brand-text-logo {

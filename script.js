@@ -65,3 +65,67 @@
             }
         });
 
+          // Register GSAP
+gsap.registerPlugin(ScrollTrigger);
+
+// 1. Initial Entry Animation (Fade Up)
+gsap.from(".expanding-grid", {
+    scrollTrigger: {
+        trigger: ".expanding-why-section",
+        start: "top 80%",
+    },
+    y: 50,
+    opacity: 0,
+    duration: 1,
+    ease: "power3.out"
+});
+
+// 2. Interaction Logic
+const cards = document.querySelectorAll('.expand-card');
+
+cards.forEach(card => {
+    // Add click event (better for mobile) and hover (for desktop)
+    card.addEventListener('mouseenter', () => expandCard(card));
+    card.addEventListener('click', () => expandCard(card));
+});
+
+function expandCard(selectedCard) {
+    // 1. Remove active class from all
+    cards.forEach(c => {
+        c.classList.remove('active-card');
+        
+        // Optional: Dim inactive cards slightly using GSAP
+        gsap.to(c.querySelector('.dark-overlay'), {
+            background: "linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9))",
+            duration: 0.4
+        });
+    });
+
+    // 2. Add active class to selected
+    selectedCard.classList.add('active-card');
+
+    // 3. Brighten the active card
+    gsap.to(selectedCard.querySelector('.dark-overlay'), {
+        duration: 0.4
+    });
+
+    // 4. Animate Description Text appearing
+    const desc = selectedCard.querySelector('.description');
+    gsap.fromTo(desc, 
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, delay: 0.1 }
+    );
+}
+
+// Add this to your existing script.js
+
+// Parallax Effect for the new Hero Section
+document.addEventListener('scroll', function() {
+    const scrollPosition = window.scrollY;
+    const heroBg = document.getElementById('hero-bg');
+    
+    if(heroBg) {
+        // Move the background image at 40% of the scroll speed
+        heroBg.style.transform = `translateY(${scrollPosition * 0.4}px)`;
+    }
+});

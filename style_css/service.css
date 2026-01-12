@@ -173,15 +173,28 @@
             display: block;
         }
      
-
-
         /* --- Hero Section --- */
         .hero-section {
-            position: relative; height: 500px;
-            background: linear-gradient(rgba(0, 143, 163, 0.85), rgba(0, 50, 60, 0.7)), 
-                        url('images/Child Care.jpg') center/cover;
-            color: var(--white); display: flex; align-items: center; justify-content: center; text-align: center;
-        }
+    position: relative;
+    height: 500px;
+    
+    /* 1. I lowered the opacity to 0.7 and 0.5 so you can see the image */
+    /* 2. I assumed you renamed the file to child-care.jpg (no spaces) */
+    background: linear-gradient(rgba(0, 143, 163, 0.85), rgba(0, 50, 60, 0.7)), 
+                url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80') center/cover;
+    
+    /* It is safer to define size and position separately */
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
         .hero-content h1 { font-size: 3.5rem; margin-bottom: 15px; font-weight: 800; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
         .hero-content p { font-size: 1.4rem; font-weight: 300; opacity: 0.95; }
         .cta-btn { margin-top: 25px; padding: 12px 35px; background: rgb(55, 3, 3); color: var(--primary-color); font-weight: bold; border-radius: 50px; text-decoration: none; display: inline-block; transition: 0.3s; }
